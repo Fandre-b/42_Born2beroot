@@ -10,7 +10,7 @@ handle_error() {
 trap 'handle_error $LINENO' ERR
 
 
-# Script to display system info
+# Script to display system info //TODO fix virtual processors
 wall -n"
 _________________________________________________________________________
 Architecture: $(uname -m)
@@ -39,4 +39,5 @@ IPv4 address: $(hostname -I)
 MAC address: $(ip link | awk '/eth0/ {getline; print $2}')
 _________________________________________________________________________
 Number of Sudo Commands: $(cat /var/log/sudo/sudo.log | grep -c COMMAND)
+
 _________________________________________________________________________"
